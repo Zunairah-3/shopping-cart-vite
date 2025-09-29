@@ -1,14 +1,14 @@
-import { Link } from "react-router-dom";
+// src/components/ProductCard.jsx
 import "../styles/ProductCard.css";
 
-const ProductCard = ({ id, name, price, addToCart }) => {
+const ProductCard = ({ product, onAddToCart }) => {
   return (
     <div className="product-card">
-      <Link to={`/product/${id}`} className="product-link">
-        <h3>{name}</h3>
-      </Link>
-      <p>Price: ${price}</p>
-      <button onClick={addToCart}>Add to Cart</button>
+      <h3>{product.name}</h3>
+      <p>Price: ${product.price}</p>
+      <button className="add-btn" onClick={() => onAddToCart(product)}>
+        Add to Cart
+      </button>
     </div>
   );
 };
